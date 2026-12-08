@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Arthur Nardotto Goncalves</title>
+<style>
+  :root {
+    --papel: #f3efe6;
+    --tinta: #1f2a37;
+    --azul: #24508a;
+    --linha: #c9c2b2;
+    --campo: #e6e0d1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+  }
+  a { color: var(--azul); }
+  .pagina { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* Mostra "Escreva aqui..." enquanto o campo estiver vazio.
+     Ao escrever, o aviso some sozinho. */
+  [data-dica]:empty::before {
+    content: attr(data-dica);
+    color: #8a8372;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  nav {
+    border-bottom: 1px solid var(--linha);
+    position: sticky; top: 0; background: var(--papel); z-index: 5;
+  }
+  nav .pagina { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; font-family: system-ui, sans-serif; font-size: .95rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
+  header.topo { padding: 56px 0 40px; }
+  .topo .grade { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; }
+  .foto {
+    width: 100%; aspect-ratio: 3 / 4;
+    background: var(--campo);
+    border: 2px dashed var(--linha);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: #8a8372; font-family: system-ui, sans-serif; font-size: .9rem;
+    overflow: hidden;
+  }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 12px; }
+  .subtitulo { font-size: 1.25rem; margin: 0 0 20px; }
+  .datas { font-family: system-ui, sans-serif; font-size: .95rem; margin: 0; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--linha); }
+  h2 { font-size: 1.8rem; margin: 0 0 18px; }
+  p { max-width: 70ch; margin: 0 0 16px; min-height: 1.7em; }
+
+  /* Ficha com dados rápidos */
+  dl { display: grid; grid-template-columns: 180px 1fr; gap: 10px 20px; margin: 0; font-family: system-ui, sans-serif; }
+  dt { font-weight: 700; }
+  dd { margin: 0; min-height: 1.5em; border-bottom: 1px solid var(--linha); }
+
+  /* Linha do tempo */
+  .tempo { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--azul); }
+  .tempo li { margin-bottom: 26px; position: relative; }
+  .tempo li::before {
+    content: ""; position: absolute; left: -30px; top: 8px;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--azul);
+  }
+  .tempo .ano { font-family: system-ui, sans-serif; font-weight: 700; display: block; min-height: 1.5em; }
+  .tempo .fato { display: block; min-height: 1.7em; }
+
+  /* Citação */
+  blockquote { margin: 0; padding: 8px 0 8px 22px; border-left: 4px solid var(--azul); font-size: 1.3rem; font-style: italic; max-width: 60ch; min-height: 2em; }
+  .autor-citacao { font-family: system-ui, sans-serif; font-size: .95rem; margin-top: 10px; min-height: 1.5em; }
+
+  /* Galeria */
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  figure { margin: 0; }
+  figure .foto { aspect-ratio: 4 / 3; }
+  figcaption { font-family: system-ui, sans-serif; font-size: .9rem; margin-top: 6px; min-height: 1.5em; }
+
+  ul.lista { max-width: 70ch; padding-left: 22px; }
+  ul.lista li { margin-bottom: 8px; min-height: 1.5em; }
+
+  footer { border-top: 1px solid var(--linha); padding: 28px 0 40px; font-family: system-ui, sans-serif; font-size: .9rem; }
+
+  @media (max-width: 700px) {
+    .topo .grade { grid-template-columns: 1fr; }
+    .foto { max-width: 260px; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dt { margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="pagina">
+    <a href="#topo">topo</a>
+    <a href="#resumo">Resumo</a>
+    <a href="#ficha">Ficha</a>
+    <a href="#infancia">Infância</a>
+    <a href="#Sonhos">Sonho</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#fontes">Fontes</a>
+  </div>
+</nav>
+
+<header class="topo">
+  <div class="pagina grade">
+
+   <div class="foto"><img src="img\Foto01.jpeg"></div>
+
+    <div>
+      <!-- NOME COMPLETO -->
+      <h1 data-dica="Arthur Nardotto Goncalves"></h1>
+      <!-- FRASE CURTA QUE DEFINE A PESSOA (ex.: profissão ou principal feito) -->
+      <p class="Apelido: TUTU" data-dica=" Gosto de jogar bola, andar de bike, soltar pipa, zuar com meus amigos e principalmente ir a Igreja"></p>
+      <!-- DATA E LOCAL DE NASCIMENTO / FALECIMENTO -->
+      <p class="datas" data-dica=" Nascimento 30/04/2009"></p>
+    </div>
+  </div>
+</header>
+
+<main class="pagina">
+
+  <section id="resumo">
+    <h2>Resumo</h2>
+    <!-- Apresente a pessoa em 3 ou 4 linhas -->
+    <p data-dica=" Olá, me chamo Arthur Nardotto Gonçalves, Mas pode me chamar de Tutu. Atualmente tenho 17 anos, e sou estudante de Etec e SENAI. Também, durante a parte da manhã, trabalho na empresa Trumpf Máquinas, na parte da ferramentaria, lá estou exercendo o cargo de jóvem Aprendiz na Área de Logística do setor."></p>
+  </section>
+
+  <section id="ficha">
+    <h2>Ficha rápida</h2>
+    <dl>
+      <dt>Nome completo</dt>      <dd data-dica="Arthur Nardotto Goncalves"></dd>
+      <dt>Nacionalidade</dt>      <dd data-dica="Brasileiro"></dd>
+      <dt>Profissão</dt>          <dd data-dica="Jovem Aprendiz"></dd>
+      <dt>Pai</dt>                <dd data-dica="Carlos Alexandre Gonçalves"></dd>
+      <dt>Mãe</dt>                <dd data-dica="Andréia Nardotto Gonçalves"></dd>
+      <dt>Irmãos(apenas uma);</dt>             <dd data-dica="Ana Luiza Nardotto Gonçalves"></dd>
+    </dl>
+  </section>
+
+  <section id="infancia">
+    <h2>Infância e formação</h2>
+    <p data-dica="A minha infância foi repleta de brincadeiras, risadas, e memórias que só de lembrar fico com frio na barriga de tanta saudade. "></p>
+    <p data-dica="Até meus 11 anos morei no mesmo quintal dos meus avós. estes 11 anos contém mais histórias do que qualquer edição do díario de um banana. Para vocês terem uma idéia, o quintal da minha avó é composto por 3 casas uma em cima da outra, a primeira e mais alta era dos meus avós, a do meio era a dos meus páis, e a ultima e mais baixa era da minha saldosa Biza-avó chamada Inha. Toda vez que eu acordava, subia correndo para a casa da minha vovó Fátima, para ver se ela tinha preparado alguma coisa gostosa para o café da manhã, as variedades eram farófa de Pão de milho com ovo, bisnaguinha com manteiga na frigideira, pãozinho fresquinho da são lourenzo(era a padaria mais famosa do bairro, muitas vezez ia com ela comprar), bolo da farinha de trigo, entre muitas outras váriedades"></p>
+  </section>
+
+    <section id="Sonhos">
+    <h2>Sonhos</h2>
+    <p data-dica="Escreva aqui sobre a importância e a influência da pessoa."></p>
+    <ul class="lista">
+      <li data-dica="Me formar em Eng.Elétrica"></li>
+      <li data-dica="Constituir uma família na Igreja"></li>
+      <li data-dica="Ter uma rotina saúdavel"></li>
+      <li data-dica="Adiquirir mais conhecimento na área que eu desejo"></li>
+      <li data-dica="Ter um JETTA ou Golfão GTI"></li>
+    </ul>
+
+    <blockquote data-dica="Foto do meu sonho"></blockquote>
+   <figure><div class="foto"><img src="img\Foto05.jpeg"></div></figure>
+  </section>
+
+  <section id="galeria">
+    <h2>Galeria</h2>
+    <div class="galeria">
+      <!-- Para colocar imagem: troque o <div class="foto">...</div> por
+           <div class="foto"><img src="imagem.jpg" alt="Descrição"></div> -->
+      <figure><div class="foto"><img src="img\Foto02.jpeg"></div><figcaption data-dica="Senai Nadir dias de Figueiredo"></figcaption></figure>
+      <figure><div class="foto"><img src="img\Foto03.jpeg"></div><figcaption data-dica="Motor c/ reverção controlado por CLP"></figcaption></figure>
+      <figure><div class="foto"><img src="img/Foto04.jpeg"></div><figcaption data-dica="Elétro erosão a fio lá do trabalho"></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="fontes">
+    <h2>Fontes </h2>
+    <ul class="lista">
+      <li data-dica="cloud.ia"></li>
+      <li data-dica="Conhecimentos adiquiridos em aula"></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="pagina">
+    <p data-dica="Feito por Arthur Nardotto Goncalves / Curso: 1° INFO / Turno: NOITE / Etec Bogasian "></p>
+  </div>
+</footer>
+
+</body>
+</html>
